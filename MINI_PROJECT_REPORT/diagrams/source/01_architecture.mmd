@@ -1,0 +1,25 @@
+flowchart TB
+  A["FIR mirror and donor<br/>Station polygons and anchors"]
+  B["OpenStreetMap<br/>OSRM road services"]
+  C("TypeScript ETL<br/>DuckDB, Turf and H3")
+  D("Travel matrices<br/>Routes and coverage masks")
+  E[("Neo4j GDS<br/>Compiled graph")]
+  F[("Parquet and JSON<br/>Local snapshots")]
+  G[("Catalyst storage plan<br/>Data Store, Stratus, NoSQL")]
+  H("Static export<br/>Public files and offline cache")
+  I("Node.js functions<br/>Local or Catalyst adapter")
+  J("Next.js and React client<br/>Maps, graph, patrol and briefs")
+  K["Analyst or shift planner"]
+  A --> C
+  B --> D
+  C --> E
+  C --> F
+  D --> F
+  C --> G
+  E --> H
+  F --> H
+  F --> I
+  G --> I
+  H --> |"assets"| J
+  I --> |"API results"| J
+  J --> |"views"| K

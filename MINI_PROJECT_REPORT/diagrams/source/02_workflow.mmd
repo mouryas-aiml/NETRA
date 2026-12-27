@@ -1,0 +1,18 @@
+flowchart TB
+  A["Select a station, alert or corridor"]
+  B("Inspect weekly counts and map cells<br/>Check time and location provenance")
+  C("Re-rank similar cases<br/>Inspect graph evidence separately")
+  D("Choose response budget and reserve<br/>Select optimization mode")
+  E("Live request<br/>Validate returned deployment")
+  F[("Stored plan<br/>Use available fixture")]
+  G("Score posts and replay calls<br/>Compare response, misses and equity")
+  H["Review station brief and case backlog"]
+  A --> B
+  B --> C
+  C --> D
+  D --> |"API configured"| E
+  D --> |"offline"| F
+  E --> |"failure"| F
+  E --> |"valid"| G
+  F --> G
+  G --> H

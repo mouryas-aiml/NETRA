@@ -1,0 +1,26 @@
+flowchart TB
+  A["FIRs, donor profiles and geographic references"]
+  B("Resolve units and locations<br/>Retain sampling origin and cutoff flags")
+  C("Weekly series<br/>Zero-fill and stratify")
+  D("MO features<br/>Encode 64 positions")
+  E("Corridor demand<br/>Weight and group cells")
+  F("EWMA and counts<br/>Compute upper limit")
+  G("Component cosine<br/>Separate GDS analysis")
+  H("Road coverage<br/>Greedy search and swaps")
+  I[("Gate and rank alerts")]
+  J[("Matches and graph")]
+  K[("Deployment and replay")]
+  L["Review explanations, evidence and trade-offs"]
+  A --> B
+  B --> |"registrations"| C
+  B --> D
+  B --> |"estimated hours"| E
+  C --> |"history"| F
+  D --> |"vectors"| G
+  E --> |"cell weights"| H
+  F --> |"exceedances"| I
+  G --> |"scores and edges"| J
+  H --> |"posts"| K
+  I --> L
+  J --> L
+  K --> L

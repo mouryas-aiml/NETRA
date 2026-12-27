@@ -1,0 +1,13 @@
+flowchart TB
+  A["Stations<br/>station_code* • station_name<br/>coverage • police_division"]
+  B["Incidents<br/>incident_id* • station_code<br/>registered_on • crime_head"]
+  C["WeeklyBaselines<br/>baseline_id* • station_code<br/>station_key • week_start"]
+  D["JusticeFlow<br/>flow_id* • station_code<br/>stage • record_count"]
+  E["Alerts<br/>alert_id* • station_code<br/>crime_head • iso_week"]
+  F["DistrictContext<br/>district_id* • population<br/>urban_share_pct"]
+  G["StateDistrictOutlook<br/>district_id* • risk_score<br/>forecast_expected"]
+  A --> |"1 to many"| B
+  A --> |"1 to many"| C
+  A --> |"1 to many"| D
+  C --> |"station, head and week"| E
+  F --> |"1 to 1"| G

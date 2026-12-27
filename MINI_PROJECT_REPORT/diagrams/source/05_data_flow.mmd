@@ -1,0 +1,25 @@
+flowchart TB
+  A["Archive and references"]
+  B["OSRM"]
+  C("1   Clean and locate")
+  D("2   Compile road costs")
+  E[("D1   Incident tables")]
+  F[("D2   Matrix and masks")]
+  G("3   Fit and aggregate")
+  H("4   Plan and replay")
+  I[("D3   View snapshots")]
+  J("5   Render and compare")
+  K["Analyst"]
+  L["Reviewer"]
+  A --> |"source rows"| C
+  B --> |"travel times"| D
+  C --> |"typed records"| E
+  D --> |"road costs"| F
+  E --> |"counts and features"| G
+  F --> |"reachability"| H
+  G --> |"demand"| H
+  G --> |"alerts, graph and briefs"| I
+  H --> |"scores and dispatches"| J
+  I --> |"views"| J
+  K --> |"filters"| J
+  J --> |"maps and comparisons"| L

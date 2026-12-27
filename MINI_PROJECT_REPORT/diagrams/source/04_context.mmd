@@ -1,0 +1,10 @@
+flowchart TB
+  A["Data publishers"]
+  B["Road routing service"]
+  C("0   NETRA<br/>Preparation and decision support")
+  D["Analyst or planner"]
+  E["Reviewing officer"]
+  A --> |"FIRs, donor and boundaries"| C
+  B --> |"durations and geometry"| C
+  D --> |"filters and placements"| C
+  C --> |"charts, rankings and plans"| E
